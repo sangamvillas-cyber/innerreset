@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnerReset — Detox Yourself. Mind. Heart. Body.</title>
+<meta name="description" content="InnerReset is a free, peer-led suicide-prevention and emotional support space. You are not alone — read stories, breathe, and talk anonymously.">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f0e6;
+    --paper-deep:#f0e6d6;
+    --ink:#2c2620;
+    --ink-soft:#5b5247;
+    --ink-faint:#8a7f70;
+    --clay:#b65f3c;
+    --clay-deep:#94492c;
+    --rose:#d98c6a;
+    --sage:#7e8a66;
+    --sage-deep:#5f6a4a;
+    --gold:#cc9a4e;
+    --line:rgba(44,38,32,.14);
+    --card:#fcf7ee;
+    --maxw:1080px;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Mulish",-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.7;
+    font-size:18px;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* dawn atmosphere */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(120% 80% at 50% -10%, #fbe3c8 0%, #f7ecd9 32%, var(--paper) 62%),
+      radial-gradient(90% 60% at 85% 0%, rgba(217,140,106,.22), transparent 55%);
+  }
+  /* grain */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{
+    font-family:var(--sans);font-weight:700;font-size:13px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--clay);
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+
+  /* ---------- sticky crisis bar ---------- */
+  .crisis-bar{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);color:#f3e9da;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    font-size:15px;
+  }
+  .crisis-bar .wrap{display:flex;align-items:center;gap:18px;padding:10px 28px;flex-wrap:wrap}
+  .crisis-bar .dot{width:9px;height:9px;border-radius:50%;background:var(--rose);
+    box-shadow:0 0 0 0 rgba(217,140,106,.6);animation:pulse 2.6s infinite;flex:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,140,106,.55)}70%{box-shadow:0 0 0 12px rgba(217,140,106,0)}100%{box-shadow:0 0 0 0 rgba(217,140,106,0)}}
+  .crisis-bar strong{font-weight:600}
+  .crisis-bar .num{
+    margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+    background:var(--clay);color:#fff;text-decoration:none;
+    padding:6px 16px;border-radius:999px;font-weight:600;white-space:nowrap;
+    transition:background .2s,transform .2s;
+  }
+  .crisis-bar .num:hover{background:var(--clay-deep);transform:translateY(-1px)}
+  .crisis-bar a.more{color:#e9d8c2;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+  /* ---------- nav ---------- */
+  nav.site{position:relative;z-index:10}
+  nav.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 28px;flex-wrap:wrap;gap:12px}
+  .brand{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand .mark{width:26px;height:26px;flex:none}
+  .navlinks{display:flex;gap:28px;font-size:15.5px;font-weight:500}
+  .navlinks a{text-decoration:none;color:var(--ink-soft);position:relative;transition:color .2s}
+  .navlinks a:hover{color:var(--clay)}
+  .navlinks a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--clay);transition:width .25s}
+  .navlinks a:hover::after{width:100%}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 84px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero .tag{margin-bottom:22px}
+  .hero h1{font-size:clamp(40px,6vw,68px);font-weight:400}
+  .hero h1 em{font-style:italic;color:var(--clay)}
+  .hero .lede{font-size:21px;color:var(--ink-soft);margin:26px 0 34px;max-width:30ch}
+  .cta{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:16px;
+    padding:14px 26px;border-radius:999px;transition:transform .2s,background .2s,box-shadow .2s;
+  }
+  .btn-primary{background:var(--clay);color:#fff;box-shadow:0 10px 26px -12px rgba(150,73,44,.7)}
+  .btn-primary:hover{background:var(--clay-deep);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--clay);color:var(--clay);transform:translateY(-2px)}
+  .btn .arrow{transition:transform .2s}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* breathe element */
+  .breathe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;min-height:380px}
+  .breathe-orb{
+    position:relative;width:230px;height:230px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 38%, rgba(217,140,106,.5), rgba(204,154,78,.22) 55%, transparent 72%);
+    animation:breathe 11s ease-in-out infinite;
+  }
+  .breathe-orb::before,.breathe-orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(182,95,60,.35)}
+  .breathe-orb::after{animation:ripple 11s ease-in-out infinite}
+  .breathe-core{
+    width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, #f3d3b6, var(--rose));
+    box-shadow:0 0 60px -6px rgba(217,140,106,.7);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+  }
+  .breathe-core span{font-family:var(--serif);font-style:italic;font-size:19px;color:#6e3a23}
+  @keyframes breathe{0%,100%{transform:scale(.82)}45%,55%{transform:scale(1.08)}}
+  @keyframes ripple{0%,100%{transform:scale(.82);opacity:.5}50%{transform:scale(1.12);opacity:0}}
+  .breathe-label{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-soft);letter-spacing:.02em}
+  @media(prefers-reduced-motion:reduce){.breathe-orb,.breathe-orb::after,.crisis-bar .dot{animation:none}}
+
+  /* ---------- section frame ---------- */
+  section{position:relative}
+  .band{padding:88px 0}
+  .band-soft{background:linear-gradient(180deg,transparent, rgba(240,230,214,.6) 14%, rgba(240,230,214,.6) 86%, transparent)}
+  .sec-head{max-width:34ch}
+  .sec-head h2{font-size:clamp(30px,4vw,44px);margin:14px 0 0}
+  .sec-head.center{margin:0 auto;text-align:center}
+
+  /* ---------- pillars ---------- */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+  .pillar{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px 30px;
+    position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;
+  }
+  .pillar:hover{transform:translateY(-5px);box-shadow:0 24px 50px -28px rgba(44,38,32,.4)}
+  .pillar .glyph{
+    width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:26px;font-style:italic;color:#fff;margin-bottom:22px;
+  }
+  .pillar:nth-child(1) .glyph{background:var(--clay)}
+  .pillar:nth-child(2) .glyph{background:var(--rose)}
+  .pillar:nth-child(3) .glyph{background:var(--sage)}
+  .pillar h3{font-size:27px;margin-bottom:12px}
+  .pillar p{color:var(--ink-soft);font-size:16.5px}
+  .pillar .edge{position:absolute;top:0;left:0;width:100%;height:5px}
+  .pillar:nth-child(1) .edge{background:var(--clay)}
+  .pillar:nth-child(2) .edge{background:var(--rose)}
+  .pillar:nth-child(3) .edge{background:var(--sage)}
+
+  /* ---------- mission ---------- */
+  .mission .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+  .portrait{
+    aspect-ratio:4/5;border-radius:24px;border:1px solid var(--line);
+    background:#e3c7a6 url("gunjan.jpg") center 20%/cover no-repeat;
+    position:sticky;top:80px;
+  }
+  .mission .body p{font-size:19px;color:var(--ink-soft);margin-bottom:20px}
+  .mission .body p:first-of-type{font-family:var(--serif);font-size:27px;line-height:1.4;color:var(--ink);font-style:italic}
+  .mission .signature{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--clay);margin-top:10px}
+
+  /* ---------- columns ---------- */
+  .columns{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+  .col-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px;
+    text-decoration:none;display:flex;flex-direction:column;gap:14px;
+    transition:transform .3s,box-shadow .3s,border-color .3s;
+  }
+  .col-card:hover{transform:translateY(-5px);box-shadow:0 24px 50px -28px rgba(44,38,32,.4);border-color:var(--clay)}
+  .col-card .num{font-family:var(--serif);font-size:15px;color:var(--clay);font-weight:500}
+  .col-card h3{font-size:24px;line-height:1.18}
+  .col-card p{color:var(--ink-soft);font-size:16px}
+  .col-card .read{margin-top:auto;font-weight:600;font-size:15px;color:var(--clay);display:inline-flex;gap:7px;align-items:center}
+  /* ---------- voices / testimonials ---------- */
+  .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+  .voice{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;
+    display:flex;flex-direction:column;gap:18px;position:relative;
+  }
+  .voice .quote{font-family:var(--serif);font-size:60px;line-height:0;color:var(--rose);height:24px}
+  .voice p{font-family:var(--serif);font-style:italic;font-size:18.5px;line-height:1.5;color:var(--ink)}
+  .voice .who{margin-top:auto;font-family:var(--sans);font-style:normal;font-size:14px;font-weight:600;color:var(--clay);letter-spacing:.02em}
+  .voices-note{text-align:center;margin-top:30px;font-size:14px;color:var(--ink-faint)}
+  /* ---------- why choose / reasons ---------- */
+  .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:50px;
+    background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+  .reason{background:var(--card);padding:34px 30px;display:flex;flex-direction:column;gap:12px;transition:background .25s}
+  .reason:hover{background:#fff}
+  .reason .rn{font-family:var(--serif);font-size:15px;color:var(--clay);font-weight:500}
+  .reason h3{font-size:22px;line-height:1.2}
+  .reason p{color:var(--ink-soft);font-size:16px}
+  .center-link{text-align:center;margin-top:42px}
+  .textlink{color:var(--clay);font-weight:600;text-decoration:none;border-bottom:2px solid rgba(182,95,60,.3);padding-bottom:2px;transition:border-color .2s}
+  .textlink:hover{border-color:var(--clay)}
+
+  /* ---------- talk ---------- */
+  .talk .panel{
+    background:linear-gradient(155deg,#2c2620,#3a322a);color:#f3e9da;
+    border-radius:30px;padding:64px 56px;text-align:center;position:relative;overflow:hidden;
+  }
+  .talk .panel::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,140,106,.4),transparent 70%);top:-120px;right:-80px}
+  .talk h2{color:#fbf3e7;font-size:clamp(30px,4vw,46px);position:relative}
+  .talk p{color:#d9cab3;font-size:19px;max-width:54ch;margin:22px auto 0;position:relative}
+  .talk .cta{justify-content:center;margin-top:36px;position:relative}
+  .talk .btn-primary{background:var(--rose);color:#3a1e10;box-shadow:0 12px 30px -12px rgba(217,140,106,.8)}
+  .talk .btn-primary:hover{background:#e8a07e}
+  .talk .assure{margin-top:26px;font-size:14.5px;color:#bbab92;letter-spacing:.02em;position:relative}
+
+  /* ---------- resources ---------- */
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px}
+  .res h3{font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .res h3 .ic{width:30px;height:30px;border-radius:9px;background:var(--paper-deep);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;color:var(--clay);font-size:16px}
+  .res ul{list-style:none}
+  .res li{padding:7px 0 7px 20px;position:relative;color:var(--ink-soft);font-size:15.5px;border-bottom:1px solid var(--line)}
+  .res li:last-child{border-bottom:none}
+  .res li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--rose)}
+  .res li .tel{color:var(--ink);font-weight:600;text-decoration:none}
+  .res li .tel:hover{color:var(--clay)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#e9ddca;padding:80px 0 40px;margin-top:90px}
+  footer h2{color:#fbf3e7;font-size:34px;text-align:center}
+  footer .closing{text-align:center;color:#cdbda5;font-size:19px;max-width:46ch;margin:18px auto 50px;font-family:var(--serif);font-style:italic}
+  .foot-lines{max-width:640px;margin:0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px 34px}
+  .foot-lines .lab{font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin-bottom:16px}
+  .foot-lines ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+  .foot-lines li{font-size:15px;color:#d8cab2;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:8px}
+  .foot-lines li a{color:#fbf3e7;font-weight:600;text-decoration:none;white-space:nowrap}
+  .foot-lines li a:hover{color:var(--rose)}
+  .foot-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:640px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+  .foot-meta .links{display:flex;gap:24px}
+  .foot-meta a{color:#cdbda5;text-decoration:none;font-size:15px;font-weight:500}
+  .foot-meta a:hover{color:#fff}
+  .foot-meta .disc{font-size:12.5px;color:#9a8d77;max-width:42ch;line-height:1.5}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:30px}
+    .breathe{min-height:300px}
+    .pillars,.columns,.res-grid,.voices,.reasons{grid-template-columns:1fr}
+    .mission .wrap{grid-template-columns:1fr;gap:30px}
+    .portrait{position:relative;top:0;max-width:320px}
+    .navlinks{display:none}
+    .talk .panel{padding:44px 26px}
+    .foot-lines ul{grid-template-columns:1fr}
+    .crisis-bar .num{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. CRISIS BAR (sticky, always reachable) -->
+<div class="crisis-bar" role="region" aria-label="Crisis support">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <span><strong>In crisis right now?</strong> You can talk to someone immediately.</span>
+    <a class="num" href="tel:14416">Call Tele-MANAS · 14416</a>
+    <a class="more" href="#helplines">All helplines</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" stroke="#b65f3c" stroke-width="1.5"/>
+        <path d="M3 14c4-4 6-4 9 0s5 4 9 0" stroke="#d98c6a" stroke-width="1.5" fill="none"/>
+      </svg>
+      InnerReset
+    </a>
+    <div class="navlinks">
+      <a href="#top">Home</a>
+      <a href="#columns">Columns</a>
+      <a href="#voices">Voices</a>
+      <a href="#talk">Talk Anonymously</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 3. HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow tag">Detox Yourself — Mind · Heart · Body</p>
+      <h1>If today feels too heavy to carry, <em>you don't have to carry it alone.</em></h1>
+      <p class="lede">Stay with me a moment. You're not the only one who has felt this way — and you're welcome here exactly as you are.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#columns">Read stories <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#talk">Talk anonymously</a>
+      </div>
+    </div>
+    <div class="breathe reveal" aria-label="A breathing exercise">
+      <div class="breathe-orb">
+        <div class="breathe-core"><span>breathe<br>with me</span></div>
+      </div>
+      <p class="breathe-label" id="breatheLabel">Breathe in…</p>
+    </div>
+  </div>
+</header>
+
+<!-- 4. THREE PILLARS -->
+<section class="band band-soft" id="pillars">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">What InnerReset offers</p>
+      <h2>Three quiet ways back to yourself.</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <span class="edge"></span>
+        <div class="glyph">M</div>
+        <h3>Mind</h3>
+        <p>When my thoughts turned against me, the loudest voice in my head was my own. This is a place to quiet that voice a little — honest writing, gentle reframes, and simple tools to help you notice a thought without being swallowed by it.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="edge"></span>
+        <div class="glyph">H</div>
+        <h3>Heart</h3>
+        <p>So much of the pain is the loneliness of it. Here you can read the words of people who have stood exactly where you're standing, and, when you're ready, share your own. No fixing, no advice you didn't ask for — just the relief of being heard.</p>
+      </div>
+      <div class="pillar reveal">
+        <span class="edge"></span>
+        <div class="glyph">B</div>
+        <h3>Body</h3>
+        <p>When everything feels out of control, the body is sometimes the easiest place to begin. Breathe slower. Drink some water. Step outside for two minutes. Small, doable things — not as cures, but as tiny ways to come back to yourself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4b. WHY CHOOSE INNERRESET -->
+<section class="band" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">What makes it different</p>
+      <h2>Why people choose to be here.</h2>
+    </div>
+    <div class="reasons">
+      <div class="reason reveal">
+        <span class="rn">01</span>
+        <h3>Free, always</h3>
+        <p>No fees, no subscriptions, nothing being sold to you. Support shouldn't depend on what you can afford.</p>
+      </div>
+      <div class="reason reveal">
+        <span class="rn">02</span>
+        <h3>Peer-led, from real experience</h3>
+        <p>Built by someone who has lived through suicidal thoughts — not a brand, not a call centre. People who genuinely get it.</p>
+      </div>
+      <div class="reason reveal">
+        <span class="rn">03</span>
+        <h3>Completely anonymous</h3>
+        <p>No account, no real name, no profile to fill in. You stay as private as you need to be.</p>
+      </div>
+      <div class="reason reveal">
+        <span class="rn">04</span>
+        <h3>No judgment, ever</h3>
+        <p>Nothing you feel is too much or too small. You can share everything, or just quietly read.</p>
+      </div>
+      <div class="reason reveal">
+        <span class="rn">05</span>
+        <h3>Here at any hour</h3>
+        <p>The hardest moments rarely come at convenient times. Read a column or reach out at 3am — it's open.</p>
+      </div>
+      <div class="reason reveal">
+        <span class="rn">06</span>
+        <h3>Not a clinic, no pressure</h3>
+        <p>No appointments, no diagnosis, no waiting room. A calm space alongside any professional care, never instead of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MISSION -->
+<section class="band mission" id="about">
+  <div class="wrap">
+    <div class="portrait reveal" role="img" aria-label="Gunjan Shukla, founder of InnerReset"></div>
+    <div class="body reveal">
+      <p class="eyebrow">Why InnerReset</p>
+      <p>My name is Gunjan. A few years ago, I didn't think I would still be here to write this.</p>
+      <p>There was a stretch of my life when the thought of ending it felt less like a decision and more like the only door left open. I'm not going to dress that up or pretend I had it figured out. I didn't. I just kept getting through one more night, and then another, until slowly the nights stopped feeling like the last one.</p>
+      <p>What I needed back then wasn't a lecture or a diagnosis. I needed one person to say, calmly, "I've been there too, and you're not broken." InnerReset is me trying to be that person for you.</p>
+      <p>This is free, and it always will be. It is peer-led, not a clinic — there are no appointments, no fees, nothing being sold to you here. I'm not a doctor, and this isn't a replacement for professional care. It's a hand reaching back into the dark, from someone who found their way out and refuses to let go of the rope.</p>
+      <p>Why the name <em>InnerReset</em>? Because you don't need to become someone new. You just need a gentle reset — a way back to the you that's still in there, underneath all the noise and the heavy days.</p>
+      <p>If you've made it this far down the page, that's enough for today. I'm glad you're here.</p>
+      <p class="signature">— Gunjan</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. COLUMNS -->
+<section class="band band-soft" id="columns">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Columns</p>
+      <h2>Words for the nights that feel too long.</h2>
+    </div>
+    <div class="columns">
+      <a class="col-card reveal" href="#columns">
+        <span class="num">01</span>
+        <h3>The Night I Almost Didn't Stay</h3>
+        <p>The honest story of one bad night, and the small, ordinary thing that kept me here.</p>
+        <span class="read">Read column →</span>
+      </a>
+      <a class="col-card reveal" href="#columns">
+        <span class="num">02</span>
+        <h3>What I Wish Someone Had Told Me About "Getting Help"</h3>
+        <p>On therapy, shame, and finally asking — without the polished, perfect version.</p>
+        <span class="read">Read column →</span>
+      </a>
+      <a class="col-card reveal" href="#columns">
+        <span class="num">03</span>
+        <h3>How to Get Through the Next Ten Minutes</h3>
+        <p>A gentle, practical guide for when surviving the whole day feels impossible.</p>
+        <span class="read">Read column →</span>
+      </a>
+    </div>
+    <div class="center-link reveal"><a class="textlink" href="#columns">Read all columns</a></div>
+  </div>
+</section>
+
+<!-- 6b. VOICES / TESTIMONIALS -->
+<section class="band" id="voices">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Voices</p>
+      <h2>From people who stayed.</h2>
+    </div>
+    <div class="voices">
+      <div class="voice reveal">
+        <span class="quote" aria-hidden="true">&ldquo;</span>
+        <p>I came here at 3am because I had nowhere else to put the words. Nobody tried to fix me. Someone just said, "me too." That was the first night in months I actually slept.</p>
+        <span class="who">— Anonymous, 24</span>
+      </div>
+      <div class="voice reveal">
+        <span class="quote" aria-hidden="true">&ldquo;</span>
+        <p>I only ever read, never wrote anything. But reading that other people felt exactly what I felt made me feel less like something was wrong with me. It helped more than I can explain.</p>
+        <span class="who">— Anonymous, Pune</span>
+      </div>
+      <div class="voice reveal">
+        <span class="quote" aria-hidden="true">&ldquo;</span>
+        <p>Gunjan's column about getting through the next ten minutes is on my phone's home screen now. On bad days I just read it once and breathe. It keeps reminding me to stay.</p>
+        <span class="who">— Anonymous</span>
+      </div>
+    </div>
+    <p class="voices-note reveal">[ Sample testimonies for layout — real, consented words will replace these. ]</p>
+  </div>
+</section>
+
+<!-- 7. TALK ANONYMOUSLY -->
+<section class="band talk" id="talk">
+  <div class="wrap">
+    <div class="panel reveal">
+      <h2>You can talk here. No name needed.</h2>
+      <p>You don't need an account, a real name, or even a single word of explanation. Write everything you've been holding in — or just sit here and read what others have written until you feel a little less alone.</p>
+      <p>There's no judgment here, and nothing you say is too much. Share when you're ready, or don't share at all. Both are completely okay.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#talk">Open a private space to write <span class="arrow">→</span></a>
+      </div>
+      <p class="assure">Anonymous · No account · No judgment</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. RESOURCES -->
+<section class="band" id="resources">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Resources</p>
+      <h2>More than a kind word, when you need it.</h2>
+      <p style="color:var(--ink-soft);margin-top:14px;font-size:17px">Sometimes you need more than someone to listen — and that's not a failure, it's a brave, sensible thing. Take what's useful, leave the rest.</p>
+    </div>
+    <div class="res-grid">
+      <div class="res reveal">
+        <h3><span class="ic">!</span> Crisis helplines</h3>
+        <ul id="helplines">
+          <li>Tele-MANAS (24/7) <a class="tel" href="tel:14416">14416</a></li>
+          <li>KIRAN (24/7) <a class="tel" href="tel:18005990019">1800-599-0019</a></li>
+          <li>iCall <a class="tel" href="tel:9152987821">9152987821</a></li>
+          <li>AASRA <a class="tel" href="tel:9820466726">9820466726</a></li>
+          <li>Vandrevala <a class="tel" href="tel:18602662345">1860-2662-345</a></li>
+        </ul>
+      </div>
+      <div class="res reveal">
+        <h3><span class="ic">T</span> Finding a therapist</h3>
+        <ul>
+          <li>How to look for an affordable, trustworthy counsellor near you.</li>
+          <li>What a first session is actually like, so it feels less scary.</li>
+          <li>Low-cost and sliding-scale options if money is tight.</li>
+        </ul>
+      </div>
+      <div class="res reveal">
+        <h3><span class="ic">○</span> Support communities</h3>
+        <ul>
+          <li>Peer groups and safe online spaces where people listen.</li>
+          <li>Communities for specific struggles — grief, anxiety, recovery.</li>
+        </ul>
+      </div>
+      <div class="res reveal">
+        <h3><span class="ic">B</span> Books &amp; podcasts</h3>
+        <ul>
+          <li>Honest, non-preachy reads about getting through dark times.</li>
+          <li>Calm, gentle podcasts for the nights that feel too long.</li>
+        </ul>
+      </div>
+      <div class="res reveal">
+        <h3><span class="ic">~</span> Grounding tools</h3>
+        <ul>
+          <li>A simple breathing exercise for moments of panic.</li>
+          <li>The 5-4-3-2-1 senses technique to come back to the present.</li>
+          <li>A short list of things to try before the urge passes.</li>
+        </ul>
+      </div>
+      <div class="res reveal" style="background:linear-gradient(155deg,#b65f3c,#94492c);border:none;color:#fff">
+        <h3 style="color:#fff"><span class="ic" style="background:rgba(255,255,255,.18);color:#fff">↗</span> If it's an emergency</h3>
+        <ul>
+          <li style="color:#f6e3d7;border-color:rgba(255,255,255,.2)">If life is in immediate danger, call <a class="tel" href="tel:112" style="color:#fff;text-decoration:underline">112</a>.</li>
+          <li style="color:#f6e3d7;border-color:rgba(255,255,255,.2)">You are worth the call. Please make it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FOOTER -->
+<footer>
+  <div class="wrap">
+    <h2 class="reveal">You are not alone.</h2>
+    <p class="closing reveal">Whatever brought you here today, I'm glad you came. Please stay.</p>
+    <div class="foot-lines reveal">
+      <p class="lab">If you need to talk to someone right now</p>
+      <ul>
+        <li>Tele-MANAS (24/7) <a href="tel:14416">14416</a></li>
+        <li>KIRAN (24/7) <a href="tel:18005990019">1800-599-0019</a></li>
+        <li>iCall <a href="tel:9152987821">9152987821</a></li>
+        <li>AASRA <a href="tel:9820466726">9820466726</a></li>
+        <li>Vandrevala <a href="tel:18602662345">1860-2662-345 / 9999666555</a></li>
+        <li>Immediate danger <a href="tel:112">Call 112</a></li>
+      </ul>
+    </div>
+    <div class="foot-meta">
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#privacy">Privacy &amp; Safety</a>
+      </div>
+      <p class="disc">InnerReset is a free, peer-led support space — not a medical or emergency service. In an emergency, call 112.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // gentle scroll reveal
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e)});
+  })();
+
+  // breathe-with-me label, synced to the 11s orb cycle
+  (function(){
+    var label = document.getElementById('breatheLabel');
+    if(!label) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce){ label.textContent='Breathe slowly, in and out.'; return; }
+    var phases=[['Breathe in…',5000],['Hold',1000],['Breathe out…',5000]];
+    var i=0;
+    function tick(){ label.textContent = phases[i][0]; var d=phases[i][1]; i=(i+1)%phases.length; setTimeout(tick,d); }
+    tick();
+  })();
+</script>
+</body>
+</html>
